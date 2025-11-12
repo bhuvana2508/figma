@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About-us</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Basic CSS Reset */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif; /* Placeholder font */
+            background-color: #f8f9fa;
+            color: #333;
+            font-family: Poppins, Inter;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 1. Header and Hero Section */
+        .header-hero-container {
+            /* background: linear-gradient(to right, #5D37E6, #8B5CF6); */
+            background-color: #27094e;
+            color: white;
+            padding-bottom: 50px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            font-size: 16px;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid white;
+        }
+
+        .user-actions {
+            font-size: 24px; /* Icon size simulation */
+        }
+
+        .hero-content {
+             position: relative;
+             text-align: center;
+             padding: 100px 0 ;
+             background-image:url(image/b62cd5225851605.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg); /* Placeholder for image_edf181.png background */
+             background-size: cover;
+            background-position: center;
+            flex-wrap: wrap;
+        }
+
+        
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .search-bar input[type="search"] {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            width: 400px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 15px 30px;
+            background-color: #8cc63f; /* Green button */
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .hero-image-placeholder {
+            /* Simulating the image placement */
+            height: 300px; 
+            background-image: url(image/b62cd5225851605.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg); /* Replace with actual image URL */
+            background-size: cover;
+            flex-wrap: wrap;
+            background-position: center;
+            margin: 0 auto;
+            max-width: 1000px;
+            border-radius: 10px;
+            margin-top: -50px; /* Overlap effect */
+            position: relative;
+        }
+        
+        /* General Section Styling */
+        .section {
+            padding: 80px 5%;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            font-size: 36px;
+            color: #313a52; /* Darker text */
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-subtext {
+            font-size: 18px;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        /* 2. About Us: Mission, Vision, Impact (Stats and Values) */
+        .stats-grid, .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card, .value-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background-color: #e0f0ff; /* Light blue background for icons */
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px; /* Placeholder for icon */
+            color: #5d2b9d; /* Icon color */
+        }
+
+        .stat-card strong, .value-card strong {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #313a52;
+        }
+
+        .stat-card span {
+            font-size: 16px;
+            color: #6c757d;
+        }
+
+        .value-card p {
+            font-size: 15px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        /* 4. Meet Our Team */
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            width: 30%; /* Adjust as needed */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-photo {
+            height: 250px; /* Placeholder image height */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .member-info {
+            background-color: #313a52; /* Dark blue background */
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .member-info strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .member-info span {
+            font-size: 14px;
+            color: #bbb;
+        }
+
+        /* 5. Call to Action */
+        .cta-section {
+            background-color: #313a52; /* Dark blue background */
+            color: white;
+            padding: 60px 5%;
+            text-align: center;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons a {
+            display: inline-block;
+            padding: 15px 35px;
+            margin: 0 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .cta-buttons .browse-btn {
+            background-color: #8cc63f; /* Green button */
+            color: white;
+        }
+
+        .cta-buttons .contact-btn {
+            background-color: white;
+            color: #313a52; /* Dark blue text */
+            border: 1px solid white;
+        }
+        
+        /* 6. Footer */
+        .footer {
+            background-color: #5d2b9d; /* Deep Purple background */
+            color: white;
+            padding: 50px 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            text-align: left;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            width: 25%;
+        }
+
+        .footer-links-group {
+            width: 20%;
+        }
+        
+        .footer-links-group h4 {
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .footer-links-group ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links-group ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .footer-main-links {
+            width: 25%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #4e238a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Utility/Image Placeholders */
+        .member-photo-1 { background-image: url(image/men\ 1.webp); }
+        .member-photo-2 { background-image: url(image/men2.webp); }
+        .member-photo-3 { background-image: url(image/women1.jpg); }
+        .member-photo-4 { background-image: url(image/men\ 4.webp); }
+        .member-photo-5 { background-image: url(image/women2.jpg); }
+        .member-photo-6 { background-image: url(image/men\ 1.webp); }
+        
+    </style>
+</head>
+<body>
+
+    <section class="header-hero-container">
+        <header class="header">
+            <div class="logo">Thememarket</div>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Themes</a>
+                <a href="#">Templates</a>
+                <a href="#" class="active">About Us</a>
+                <a href="#">Contact</a>
+            </nav>
+             <div class="header-icons">
+                <i class="fa-solid fa-user"></i>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <div class="user-actions">
+                <span>&#x1F464;</span> <span>&#x1F6D2;</span> </div>
+        </header>
+
+        <div class="hero-content">
+           
+            <h2 class="hero-subtitle">Empowering Creators Worldwide</h2>
+            <div class="search-bar">
+                <input type="search" placeholder="&#x1F50D; Search for WordPress, E commerce...">
+                <button>Search</button>
+            </div>
+        </div>
+        <!-- <div class="hero-image-placeholder" title="Image of two women looking at laptop screens"></div> -->
+    </section>
+
+    <hr>
+
+    <section class="section">
+        <h2 class="section-heading">Save on UI Templates</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon-box">&#x1F465;</div>
+                <strong>50K+</strong>
+                <span>Active Users</span>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box">&#x1F4C8;</div>
+                <strong>2.5M+</strong>
+                <span>Downloads</span>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box">&#x1F397;</div>
+                <strong>15K+</strong>
+                <span>Products</span>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box">&#x1F30D;</div>
+                <strong>150+</strong>
+                <span>Countries</span>
+            </div>
+        </div>
+
+        <div class="stats-grid" style="margin-top: 30px;">
+            <div class="stat-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x25CE;</div>
+                <strong>Our Mission</strong>
+                <p>To democratize web design by providing high-quality, affordable templates and themes that empower creators to build stunning websites without barriers.</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x1F441;</div>
+                <strong>Our Vision</strong>
+                <p>To be the world's most trusted marketplace for web templates and themes, known for quality, innovation, and exceptional customer experience.</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x2699;</div>
+                <strong>Our Impact</strong>
+                <p>We've helped over 50,000 creators launch their websites, saving millions in development costs and countless hours of work.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+    
+    <section class="section" style="background-color: white;">
+        <h2 class="section-heading">Our Core Values</h2>
+        <p class="section-subtext">The principles that guide everything we do</p>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x25CE;</div>
+                <strong>Customer First</strong>
+                <p>Everything we do starts with our customers. We listen, adapt, and continuously improve to deliver the best experience.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x1F441;</div>
+                <strong>Quality Excellence</strong>
+                <p>We maintain the highest standards for every theme and template. Each product is carefully reviewed and tested.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-box" style="color:#5d2b9d;">&#x2699;</div>
+                <strong>Innovation</strong>
+                <p>We stay ahead of design trends and technology to provide cutting-edge solutions for modern web development.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="section">
+        <h2 class="section-heading">Meet Our Team</h2>
+        <p class="section-subtext">The passionate people behind the platform</p>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-photo member-photo-1"></div>
+                <div class="member-info">
+                    <strong>Sarah Johnson</strong>
+                    <span>CEO & Founder</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo member-photo-2"></div>
+                <div class="member-info">
+                    <strong>Michael Chen</strong>
+                    <span>CTO</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo member-photo-3"></div>
+                <div class="member-info">
+                    <strong>Emily Rodriguez</strong>
+                    <span>Head of Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <!-- <h2 class="section-heading">Meet Our Team</h2> -->
+        <!-- <p class="section-subtext">The passionate people behind the platform</p> -->
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-photo member-photo-4"></div>
+                <div class="member-info">
+                    <strong>David park</strong>
+                    <span>VP of Product</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo member-photo-5"></div>
+                <div class="member-info">
+                    <strong>James Wilson</strong>
+                    <span>Head of customer Success</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo member-photo-6"></div>
+                <div class="member-info">
+                    <strong>Lisa Anderson</strong>
+                    <span>Head Of Marketing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <hr>
+
+    <section class="section">
+        <div class="cta-section">
+            <h2>Ready to Start Creating?</h2>
+            <p>Join thousands of designers and developers who trust our platform to build amazing websites. Get started today.</p>
+            <div class="cta-buttons">
+                <a href="#" class="browse-btn">Browse Templates</a>
+                <a href="#" class="contact-btn">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main-links">
+                <div class="footer-logo">ThemeMarket</div>
+                <ul>
+                    <li><a href="#">All Items</a></li>
+                    <li><a href="#">WordPress Themes</a></li>
+                    <li><a href="#">HTML Templates</a></li>
+                    <li><a href="#">UI Templates</a></li>
+                    <li><a href="#">Plugins</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-group">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Forums</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">License Agreement</a></li>
+                </ul>
+                <div class="social-icons">
+         <a href="#" class="social-icon">f</a> <a href="#" class="social-icon">@</a> <a href="#" class="social-icon">in</a> <a href="#" class="social-icon">tw</a> </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2025 ThemeMarket. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

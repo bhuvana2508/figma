@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThemeMarket Clone</title>
+    <style>
+        /* --- Global Styles & Reset --- */
+:root {
+    --color-primary: #52009e; /* Deep Violet/Purple */
+    --color-secondary: #6e00ff; /* Brighter Purple */
+    --color-tertiary: #4caf50; /* Green for Subscribe/Search */
+    --color-text-light: #fff;
+    --color-text-dark: #333;
+    --color-background-light: #f7f7f7;
+    --color-star: #ffc107; /* Star yellow */
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, Inter;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-light);
+    transition: color var(--transition-speed) ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 50px 0;
+}
+
+/* --- Navigation Section --- */
+.navbar-section {
+    background-color: var(--color-primary);
+    padding: 15px 0;
+}
+
+.navbar-section .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    font-size: 1rem;
+}
+
+.nav-links a:hover {
+    color: var(--color-secondary);
+}
+
+.user-actions a {
+    margin-left: 15px;
+    font-size: 1.2rem; /* Using emoji/text for icons */
+}
+
+
+/* --- Hero Section --- */
+.hero-section {
+    padding: 80px 0;
+    background-color: var(--color-background-light);
+}
+
+.hero-section .container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h2 {
+    color: blueviolet;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 50%;
+    /* Simulating the theme preview box */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* transition for a subtle zoom effect on hover */
+    transition: transform 5s ease-out; 
+}
+
+/* .hero-image:hover img {
+    transform: scale(1.05); 
+} */
+
+.search-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 450px;
+}
+
+.search-box input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    font-size: 1rem;
+}
+
+.search-box button {
+    background-color: var(--color-tertiary);
+    color: var(--color-text-light);
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+
+.search-box button:hover {
+    background-color: #388e3c; /* Darker green */
+}
+
+
+/* --- Product Showcase Section --- */
+.product-showcase-section {
+    padding: 40px 0;
+    background-color: var(--color-background-light);
+}
+
+.showcase-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+.showcase-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.best-sellers-dropdown {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 15px;
+    transition: border-color var(--transition-speed) ease;
+}
+
+.best-sellers-dropdown:focus {
+    border-color: var(--color-secondary);
+    outline: none;
+}
+
+.view-options button {
+    background-color: #ddd;
+    color: var(--color-text-dark);
+    padding: 10px 15px;
+    margin-left: 5px;
+    border-radius: 5px;
+}
+
+.view-options button:hover {
+    background-color: #ccc;
+    transform: scale(1.05);
+}
+
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* Sidebar and Product List */
+    gap: 30px;
+}
+
+.filters-sidebar {
+    padding: 20px;
+    /* Optional: background-color or border */
+}
+
+.filters-sidebar h3 {
+    margin-bottom: 20px;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-dropdown {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: var(--color-primary); /* Purple background */
+    color: var(--color-text-light);
+    border-radius: 5px;
+    appearance: none; /* Remove default arrow */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M287%20177.3l-137.9%20110.1L11.7%20177.3h275.3z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow (White) */
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px;
+}
+
+.product-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 60px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-text-light);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h4 {
+    margin: 5px 0;
+}
+
+.product-info .rating {
+    color: var(--color-star);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.purchase-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.purchase-details .price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.purchase-details .sales {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.actions button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.cart-btn {
+    background-color: #f1f1f1;
+    color: var(--color-text-dark);
+    margin-right: 5px;
+}
+
+.live-preview-btn {
+    background-color: var(--color-tertiary);
+    color: var(--color-text-light);
+}
+
+.live-preview-btn:hover {
+    background-color: #388e3c;
+    transform: scale(1.02);
+}
+
+
+/* --- Testimonials Section --- */
+.testimonials-section {
+    padding: 60px 0;
+    background-color: var(--color-background-light);
+    text-align: center;
+}
+
+.testimonials-section .container {
+    display: flex;
+    gap: 30px;
+}
+
+.testimonial-card {
+    flex: 1;
+    background-color: var(--color-text-light);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ddd;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.testimonial-card:hover {
+    background-color: #fffaf0; /* Light cream to indicate interaction */
+}
+
+.person-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.person-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.person-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.person-header p {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+}
+
+.stars {
+    color: var(--color-star);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.quote {
+    font-style: italic;
+    color: #555;
+}
+
+
+/* --- Newsletter Section --- */
+.newsletter-section {
+    text-align: center;
+    padding: 80px 0;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.newsletter-section h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.newsletter-section p {
+    margin-bottom: 30px;
+}
+
+.subscribe-form {
+    display: inline-flex;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 500px;
+    width: 100%;
+}
+
+.subscribe-form input {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 1rem;
+    background-color: #6e00ff; /* Secondary Purple */
+    color: var(--color-text-light);
+    /* Subtle transition on focus for accessibility */
+    transition: box-shadow var(--transition-speed) ease;
+}
+
+.subscribe-form input::placeholder {
+    color: #c9a4ff;
+}
+
+.subscribe-form input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #8e2de2;
+}
+
+.subscribe-btn {
+    background-color: var(--color-tertiary);
+    color: var(--color-text-light);
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.subscribe-btn:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+}
+
+.privacy-note {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 40px;
+}
+
+.cta-button {
+    background: linear-gradient(to right, #8e2de2, var(--color-secondary));
+    color: var(--color-text-light);
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.cta-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.join-note {
+    margin-bottom: 20px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1rem;
+    opacity: 0.9
+
+}
+
+
+/* --- Footer Section --- */
+.footer-section {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 40px 0 20px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr) 1.5fr; /* Logo/Social, 4 columns */
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #6e00ff;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-text-light);
+    grid-column: 1 / 2; /* Position the logo */
+    align-self: start;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--color-secondary);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+}
+
+.footer-col a:hover {
+    color: #ddd;
+}
+
+.social-links {
+    grid-column: 6 / 7; /* Position social icons */
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    background-color: var(--color-text-light);
+    color: var(--color-primary);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.social-links a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    transform: scale(1.1);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 900px) {
+    .hero-section .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        max-width: 100%;
+        margin-top: 40px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+    
+    .main-content-grid {
+        grid-template-columns: 1fr; /* Stack sidebar and products */
+    }
+
+    .product-list-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .testimonials-section .container {
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+        justify-items: center;
+        text-align: center;
+    }
+
+    .footer-logo {
+        grid-column: 1 / -1; /* Full width */
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        grid-column: 1 / -1; /* Full width and center */
+        justify-content: center;
+        margin-top: 20px;
+    }
+}
+    </style>
+    </head>
+<body>
+
+    <header class="navbar-section">
+        <div class="container">
+            <h1 class="logo">Thememarket</h1>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Themes</a>
+                <a href="#">Templates</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="user-actions">
+                <a href="#">👤</a>
+                <a href="#">🛒</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h2>WordPress Themes</h2>
+                <p>Discover premium WordPress themes crafted by top designers and developers. Each theme is carefully reviewed for quality, performance, and design excellence.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Search for WordPress, E commerce....">
+                    <button>Search</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="image/89368199915f55d5ed120e1c65a0ef9c.jpg" alt="WordPress Theme Preview">
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section class="product-showcase-section">
+        <div class="container">
+            <h3 class="showcase-title">website templates compatible <br>with WooCommerce sorted by best sellers.</h3>
+
+            <div class="showcase-header">
+                <select class="best-sellers-dropdown">
+                    <option>Best Sellers</option>
+                    <option>Newest</option>
+                    <option>Price Low-High</option>
+                </select>
+                <div class="view-options">
+                    <button class="grid-view-btn">📅</button>
+                    <button class="list-view-btn">☰</button>
+                </div>
+            </div>
+
+            <div class="main-content-grid">
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="filter-dropdown"></select>
+                        <label for="category">price</label>
+                        <select id="category" class="filter-dropdown"></select>
+                        <label for="category">Rating</label>
+                        <select id="category" class="filter-dropdown"></select>
+                        <label for="category">Features</label>
+                        <select id="category" class="filter-dropdown"></select>
+                        <label for="category">Compatibility</label>
+                        <select id="category" class="filter-dropdown"></select>
+                    </div>
+                    <div class="filter-group">...</div>
+                </aside>
+                
+
+                <div class="product-list-grid">
+                    <article class="product-card">
+                        <img src="image/2ea6555b-1d34-4ded-b935-41a38b8f96a7-cover.png" alt="Marketing Agency Theme">
+                        <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$99</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                     <article class="product-card">
+                        <img src="image/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" alt="Online Food Delivery Website Theme">
+                         <div class="product-info">
+                            <h4>Flatsome - Multi-Purpose</h4>
+                            <p class="author">by UX-themes</p>
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>6</span></div>
+                            <div class="purchase-details">
+                                <span class="price">$12</span>
+                                <span class="sales">205 Sales</span>
+                                <div class="actions">
+                                    <button class="cart-btn">🛒</button>
+                                    <button class="live-preview-btn">Live Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                   
+
+                    </div>
+            </div>
+        </div>
+    </section>
+    <section class="newsletter-section">
+        <div class="container">
+            <h3>Stay Updated</h3>
+            <p>Get the latest themes, exclusive deals, and design inspiration delivered to your inbox weekly</p>
+            <div class="subscribe-form">
+                <input type="email" placeholder="Enter your email">
+                <button class="subscribe-btn">Subscribe</button>
+            </div>
+            <p class="privacy-note">By subscribing, you agree to our Privacy Policy and consent to receive updates</p>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+    <section class="testimonials-section">
+    <button class="cta-button">What Our Customers Say</button>
+    <p class="join-note">Join thousands of satisfied customers</p>
+        <div class="container">
+            <div class="testimonial-card">
+                <div class="person-header">
+                    <img src="image/girl1.webp" alt="Sarah Johnson">
+                    <div>
+                        <h4>Sarah Johnson</h4>
+                        <p>Web Developer</p>
+                    </div>
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="quote">The quality of themes on this marketplace is outstanding. I've built over 20 client sites using templates from here and they never disappoint.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="person-header">
+                    <img src="image/boy1.webp" alt="Michael Chen">
+                    <div>
+                        <h4>Michael Chen</h4>
+                        <p>Agency Owner</p>
+                    </div>
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="quote">As an agency, we rely on high-quality templates to deliver projects quickly. The variety and quality here are unmatched in the industry.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="person-header">
+                    <img src="image/girl2.webp" alt="Emily Rodriguez">
+                    <div>
+                        <h4>Emily Rodriguez</h4>
+                        <p>Freelance Designer</p>
+                    </div>
+                </div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="quote">I love how easy it is to customize these themes. The documentation is excellent and the support from authors is fantastic.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">ThemeMarket</div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">All Items</a></li>
+                        <li><a href="#">WordPress Themes</a></li>
+                        <li><a href="#">HTML Templates</a></li>
+                        <li><a href="#">UI Templates</a></li>
+                        <li><a href="#">Plugins</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Forums</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">License Agreement</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <a href="#">f</a> 
+                    <a href="#">t</a> 
+                    <a href="#">i</a> 
+                    <a href="#">in</a> 
+                </div>
+            </div>
+            <p class="copyright">&copy; 2025 ThemeMarket. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
